@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ quiz.title }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('student_dashboard') }}">← Back to dashboard</a>
+<section class="quiz-heading">
+  <div><div class="eyebrow"><span class="eyebrow-dot"></span> QUIZ IN PROGRESS</div><h1>{{ quiz.title }}</h1><p class="lead">{{ quiz.description }}</p></div>
+  <div class="quiz-meta"><strong>{{ questions|length * 4 }}</strong><span>possible marks</span></div>
+</section>
+<div class="notice notice-warm"><span>✦</span><p><strong>Quick reminder</strong> Each correct answer earns 4 marks, each incorrect answer loses 1. Unanswered questions earn 0. Answer at least one question to submit.</p></div>
+<form action="{{ url_for('submit_quiz', quiz_id=quiz.id) }}" method="post" class="question-form">
+  <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token') }}">
+  {% for question in questions %}
+    <fieldset class="question-card">
+      <legend><span class="question-number">Q{{ "%02d"|format(loop.index) }}</span><span>{{ question.prompt }}</span></legend>
+      <div class="option-grid">
+        {% for letter, option in [('A', question.option_a), ('B', question.option_b), ('C', question.option_c), ('D', question.option_d)] %}
+          <label class="option-label"><input type="radio" name="question_{{ question.id }}" value="{{ letter }}"><span class="option-letter">{{ letter }}</span><span>{{ option }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+  {% endfor %}
+  <div class="submit-row"><span>Your answers are final once submitted.</span><button class="button button-primary" type="submit">Submit quiz <span aria-hidden="true">→</span></button></div>
+</form>
+{% endblock %}

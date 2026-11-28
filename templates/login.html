@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="login-layout">
+  <div class="login-copy">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT CHALLENGE AWAITS</div>
+    <h1>Small quizzes.<br><span>Big progress.</span></h1>
+    <p class="lead">A little practice goes a long way. Sign in to pick up where you left off.</p>
+    <div class="login-art" aria-hidden="true">
+      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+      <div class="art-card art-card-back"><span>✦</span><i></i><i></i></div>
+      <div class="art-card art-card-front"><span class="art-check">✓</span><div class="art-lines"><i></i><i></i><i></i></div><b>Nice work!</b></div>
+      <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span>
+      <span class="art-caption">one question at a time</span>
+    </div>
+  </div>
+  <div class="login-card">
+    <div class="card-icon">↗</div>
+    <div class="eyebrow">WELCOME BACK</div>
+    <h2>Sign in to Quizly</h2>
+    <p class="muted">Use your institute account to continue.</p>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token') }}">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" placeholder="e.g. Purvi" required autofocus>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+      <button class="button button-primary button-full" type="submit">Sign in <span aria-hidden="true">→</span></button>
+    </form>
+    {% if config.get('SHOW_DEMO_CREDENTIALS') %}
+      <div class="demo-note">
+        <span class="demo-note-icon">i</span>
+        <div><strong>Demo accounts</strong><br>Purvi: purvi / purvi123<br>Priyanka: priyanka / Student@123<br>Teacher Priya: priya / Teacher@123</div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

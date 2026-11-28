@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Teacher dashboard{% endblock %}
+{% block content %}
+<section class="dashboard-heading">
+  <div><div class="eyebrow"><span class="eyebrow-dot"></span> TEACHER SPACE</div><h1>Class progress, <span>at a glance.</span></h1><p class="lead">A clear view of every student's quiz results and progress.</p></div>
+  <div class="heading-stamp"><span>✳</span><small>YOU'VE<br>GOT THIS</small></div>
+</section>
+<section class="stat-grid">
+  <article class="stat-card"><span class="stat-icon">♙</span><span class="stat-label">STUDENTS</span><strong>{{ student_count }}</strong><small>in your class</small></article>
+  <article class="stat-card"><span class="stat-icon stat-icon-lilac">▤</span><span class="stat-label">QUIZZES</span><strong>{{ quiz_count }}</strong><small>available to students</small></article>
+  <article class="stat-card"><span class="stat-icon stat-icon-yellow">✓</span><span class="stat-label">ATTEMPTS</span><strong>{{ completed_count }}</strong><small>submitted so far</small></article>
+</section>
+<section class="section-block teacher-results">
+  <div class="section-heading"><div><div class="eyebrow">STUDENT PERFORMANCE</div><h2>Quiz results</h2></div><span class="section-count">ALL STUDENTS · ALL QUIZZES</span></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>STUDENT</th><th>QUIZ</th><th>SCORE</th><th>GRADE</th><th>STATUS</th></tr></thead>
+      <tbody>
+      {% for row in rows %}
+        <tr><td><div class="student-cell"><span class="avatar">{{ row.display_name[0] }}</span><div><strong>{{ row.display_name }}</strong><small>@{{ row.username }}</small></div></div></td><td>{{ row.title }}</td>
+          {% if row.score is not none %}<td><strong>{{ row.score }}</strong> / {{ row.total_marks }}</td><td><span class="grade grade-{{ row.grade|lower }}">{{ row.grade }}</span></td><td><span class="status-pill status-done"><span></span> Completed</span></td>
+          {% else %}<td class="muted">—</td><td class="muted">—</td><td><span class="status-pill status-pending"><span></span> Not attempted</span></td>{% endif %}
+        </tr>
+      {% else %}
+        <tr><td colspan="5" class="empty-state">There are no student results to show.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="teacher-footnote">Teacher accounts can view results but cannot take student quizzes.</p>
+</section>
+{% endblock %}

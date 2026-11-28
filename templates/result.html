@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ attempt.title }} result{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('student_dashboard') }}">← Back to dashboard</a>
+<section class="result-hero">
+  <div class="result-mark"><span class="result-star">✦</span><span class="grade grade-large grade-{{ attempt.grade|lower }}">{{ attempt.grade }}</span></div>
+  <div class="result-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> QUIZ COMPLETE</div><h1>{{ attempt.title }}</h1><p class="lead">You showed up and gave it a go. That counts.</p></div>
+  <div class="score-card"><span>YOUR SCORE</span><strong>{{ attempt.score }}<small> / {{ attempt.total_marks }}</small></strong><div class="score-track"><i style="width: {{ (attempt.score / attempt.total_marks * 100) if attempt.total_marks else 0 }}%"></i></div><small>{{ "%.0f"|format(attempt.score / attempt.total_marks * 100 if attempt.total_marks else 0) }}% of possible marks</small></div>
+</section>
+<section class="section-block result-review">
+  <div class="section-heading"><div><div class="eyebrow">ANSWER REVIEW</div><h2>Learn from every question</h2></div><span class="section-count">{{ attempt.completed_at }}</span></div>
+  {% for question in questions %}
+    {% set answer = answers[question.id|string] %}
+    <article class="review-card">
+      <div class="review-question"><span class="question-number">Q{{ "%02d"|format(loop.index) }}</span><strong>{{ question.prompt }}</strong>{% if not answer.selected %}<span class="review-tag tag-unanswered">Unanswered · 0 marks</span>{% elif answer.selected == answer.correct %}<span class="review-tag tag-correct">Correct · +4 marks</span>{% else %}<span class="review-tag tag-wrong">Incorrect · −1 mark</span>{% endif %}</div>
+      <div class="review-options">
+        {% for letter, option in [('A', question.option_a), ('B', question.option_b), ('C', question.option_c), ('D', question.option_d)] %}
+          <div class="review-option {% if letter == answer.correct %}answer-correct{% elif letter == answer.selected %}answer-wrong{% endif %}"><span class="option-letter">{{ letter }}</span><span>{{ option }}</span>{% if letter == answer.correct %}<span class="answer-label">Correct answer</span>{% elif letter == answer.selected %}<span class="answer-label">Your answer</span>{% endif %}</div>
+        {% endfor %}
+      </div>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}
