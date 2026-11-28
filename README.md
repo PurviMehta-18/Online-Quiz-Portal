@@ -10,10 +10,10 @@ Python 3.10+ is recommended.
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python app.py
+python -m flask --app app run --host 127.0.0.1 --port 5001
 ```
 
-Open <http://127.0.0.1:5000>. The SQLite database is created at `instance/quiz_portal.sqlite3` the first time the app starts.
+Open <http://127.0.0.1:5001>. This address works only on the computer running the app; it is not a public deployment link. The SQLite database is created at `instance/quiz_portal.sqlite3` the first time the app starts.
 
 ## Deploy to PythonAnywhere
 
